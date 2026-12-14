@@ -1169,12 +1169,12 @@ window.HUB_DATA = {"exportedAt":"2026-11-04T07:29:24.000Z","items":[{"id":"th_Dg
   }
   // ---- Bộ sưu tập theo chủ đề: thẻ có trường "col" trùng id sẽ hiện trong thanh ngang riêng, mới nhất trước.
   const COLLECTIONS=[{id:"atvncg",el:"#colAtvncg",name:"Thiết kế Anh Trai Vượt Ngàn Chông Gai <em>nhiệt lửa bừng bừng</em>",
-    desc:"Fibi, slogan, khăn, gift concert và mẹo thiết kế cổ vũ các anh tài, làm bằng Canva."}];
+    desc:"Fibi, slogan, khăn, gift concert và mẹo thiết kế cổ vũ các anh tài, làm bằng Canva. Xếp theo lượt tương tác."}];
   const colName=(id)=>{const c=COLLECTIONS.find(c=>c.id===id);return c?c.name.replace(/<[^>]+>/g,""):""};
   function renderCollections(){
     for(const c of COLLECTIONS){
       const el=$(c.el);if(!el)continue;
-      const list=items.filter(it=>it.col===c.id&&/^https?:\/\//i.test(it.url||"")).sort(SORTS.new);
+      const list=items.filter(it=>it.col===c.id&&/^https?:\/\//i.test(it.url||"")).sort((a,b)=>SORTS.eng(a,b)||SORTS.views(a,b)||SORTS.new(a,b)); // nhiều tương tác nhất xếp trước, hoà thì xét lượt xem rồi độ mới
       if(!list.length){el.hidden=true;el.innerHTML="";continue}
       el.hidden=false;
       el.innerHTML=`<div class="hd"><div><span class="kick">🔥 Bộ sưu tập · ${list.length} thẻ</span><h2>${c.name}</h2><p>${esc(c.desc)}</p></div>
